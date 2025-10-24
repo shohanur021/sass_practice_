@@ -1,0 +1,71 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import './style2';
+
+$headingColor: #474646;
+$headingStyle: underline;
+
+h1 {
+    color: $headingColor;
+}
+
+@mixin mainHeading($fs, $lh: 16px) {
+    font-size: $fs;
+    color: aqua;
+    text-decoration: $headingStyle;
+    letter-spacing: 2px;
+    word-spacing: 5px;
+    font-variant: small-caps;
+    font-weight: 600;
+    line-height: $lh
+}
+
+
+h2 {
+    @include mainHeading(36px, 36px);
+    border: 1px solid red;
+}
+
+p {
+    @include mainHeading(26px);
+}
+
+h3 {
+    @extend h2;
+    margin: 20px auto;
+}
+
+.box1 {
+    height: 300px;
+    width: 300px;
+    background-color: rgb(216, 11, 11);
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+
+    >.box2 {
+        height: 200px;
+        width: 200px;
+        background-color: rgb(11, 100, 216);
+        display: grid;
+        place-items: center;
+
+        >.box3 {
+            height: 100px;
+            width: 100px;
+            background-color: rgb(196, 44, 226);
+            display: grid;
+            place-items: center;
+
+            >.box4 {
+                height: 60px;
+                width: 60px;
+                background-color: rgb(76, 250, 70);
+            }
+        }
+    }
+}
